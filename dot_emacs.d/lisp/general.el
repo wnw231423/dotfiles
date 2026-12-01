@@ -22,6 +22,10 @@
 (setq auto-save-file-name-transforms
       `((".*" ,(expand-file-name "auto-save/" user-emacs-directory) t)))
 
+;; Create directories if they do not exist.
+(make-directory (locate-user-emacs-file "backup/") t)
+(make-directory (locate-user-emacs-file "auto-save/") t)
+
 ;;; Delete the selected text upon text insertion
 ;;; Emacs does not do this by default
 (use-package delsel
@@ -84,6 +88,25 @@
 
 ;;; Smooth scrolling
 (pixel-scroll-precision-mode 1)
+
+;;; Which-key
+(use-package which-key
+  :ensure nil
+  :custom
+  (which-key-idle-delay 0.5)
+  :config
+  (which-key-mode 1))
+
+;;; Quick navigation
+(use-package avy
+  :ensure t
+  :bind
+  (;; Jump to text match a sequence of characters
+   ("M-j" . avy-goto-char-timer)
+   ;; Jump directly to a visible line
+   ("M-g l" . avy-goto-line))
+  :custom
+  (avy-timeout-seconds 0.5))
 
 (provide 'general)
 ;;; general.el ends here

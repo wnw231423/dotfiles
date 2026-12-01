@@ -51,7 +51,16 @@
 
 ;;; consult
 (use-package consult
-  :ensure t)
+  :ensure t
+  :bind
+  (("C-x b" . consult-buffer)
+
+   ;; Search
+   ("M-s l" . consult-line)
+   ("M-s r" . consult-ripgrep)
+
+   ;; Bookmarks
+   ("C-x r b" . consult-bookmark)))
 
 (provide 'completion)
 ;;; completion.el ends here
